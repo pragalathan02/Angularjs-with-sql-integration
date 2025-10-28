@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AngularJS SQL Example</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 { color: #333; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+  </style>
+</head>
+<body ng-controller="myCtrl">
+
+  <h2>Student Details (from SQL Simulation)</h2>
+
+  <table>
+    <tr>
+      <th>ID</th><th>Name</th><th>Course</th><th>Mark</th>
+    </tr>
+    <tr ng-repeat="x in students">
+      <td>{{x.id}}</td>
+      <td>{{x.name}}</td>
+      <td>{{x.course}}</td>
+      <td>{{x.mark}}</td>
+    </tr>
+  </table>
+
+  <script>
+    var app = angular.module('myApp', []);
+    app.controller('myCtrl', function($scope) {
+      $scope.students = [
+        {id: 1, name: 'Siva', course: 'CSE', mark: 88},
+        {id: 2, name: 'Meena', course: 'IT', mark: 91},
+        {id: 3, name: 'Arun', course: 'EEE', mark: 85}
+      ];
+    });
+  </script>
+
+</body>
+</html>
